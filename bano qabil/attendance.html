@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK Attendance Portal 2025</title>
+    <style>
+        /* ====================================
+           CSS: Template Matched & Global Styles
+           ==================================== */
+        
+        /* Root Colors based on RK Template and Bano Qabil */
+        :root {
+            --rk-primary-blue: #016832;       /* Buttons, Active States, Main Highlights */
+            --rk-light-blue: #e8f4ff;         /* Section Headers, Light Backgrounds */
+            --rk-white: #ffffff;
+            --rk-text-dark: #212529;
+            --rk-text-secondary: #6c757d;
+            --bano-qabil-green: #016832;      /* Punch In, Report Header, Success */
+            --punch-out-red: #dc3545;         /* Punch Out, Late */
+            --break-orange: #ff9800;
+            --border-color: #dee2e6;
+            --rk-logo-blue: #3665a3;          /* Darker blue shade used in logo/background graphic */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--rk-light-blue);
+            color: var(--rk-text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center; /* Center Login/Register page */
+            align-items: center;
+        }
+
+        /* --- Global Form Styles (for all pages) --- */
+        input[type="text"], input[type="email"], input[type="password"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+            margin-right: 10px;
+        }
+        
+        /* ====================================
+           Login & Register Page Styles
+           ==================================== */
+        .auth-container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            min-height: 80vh;
+            background-color: var(--rk-white);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-form-side {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-graphic-side {
+            flex: 1;
+            background-color: var(--rk-light-blue); /* Light blue background as in image */
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .rk-logo-large {
+            width: 200px;
+            height: 200px;
+            background-color: var(--rk-logo-blue); /* Darker blue center circle */
+            color: var(--rk-white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            /* Simple RK text instead of complex graphic */
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .rk-logo-large::before {
+            content: "";
+            z-index: 2;
+        }
+        
+        .rk-logo-large::after {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            /* background-color: var(--rk-primary-blue); */
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+        }
+       .rk-logo-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the circle without distortion */
+            border-radius: 50%;
+        }
+
+
+        .auth-graphic-side h3 {
+            color: var(--rk-primary-blue);
+            margin: 10px 0 5px;
+        }
+        
+        .auth-graphic-side p {
+            color: var(--rk-text-secondary);
+        }
+
+        .register-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn-auth-primary {
+            background-color: var(--rk-primary-blue);
+            color: var(--rk-white);
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        /* --- Hidden Navigation for Auth Pages (Top left links in image) --- */
+        .auth-nav-top {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 20px;
+            font-weight: bold;
+        }
+        
+        .auth-nav-top a {
+            text-decoration: none;
+            color: var(--rk-text-secondary);
+            transition: color 0.2s;
+        }
+
+        .auth-nav-top a.active, .auth-nav-top a:hover {
+            color: var(--bano-qabil-green); /* Bano Qabil Green for highlight */
+        }
+        
+        /* ====================================
+           Portal (Dashboard, Report, Account) Styles
+           ==================================== */
+        
+        .portal-container {
+            display: none; /* Hide by default, shown after login */
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--rk-light-blue);
+            /* Reset body flex for portal view */
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        /* Sidebar styles (Checked for consistency) */
+.sidebar {
+    width: 250px;
+    /* Aapne var(--rk-white) use kiya tha, maine use var(--white) assumed kiya hai */
+    background-color: var(--white); 
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100%;
+    padding: 20px 0;
+}
+
+/* FIX: Logo Header for image alignment and text color */
+.logo-header {
+    display: flex; /* Logo aur text ko ek line mein laane ke liye */
+    align-items: center; /* Logo aur text ko vertically center karega */
+    padding: 0 20px 20px;
+    font-size: 1.2rem; /* Text size adjust kiya */
+    font-weight: bold;
+    /* FIX: Color Bano Qabil theme ke liye green set kiya gaya hai */
+    color: var(--rk-primary-green); 
+    border-bottom: 1px solid #eee; /* Logo ke niche separation line */
+    margin-bottom: 10px; 
+}
+
+/* FIX: Logo Image Specific Styles */
+.logo-header img {
+    width: 95px; /* Logo ki choti fixed size */
+    height: 95px;
+    margin-right: 20px; /* Logo aur text ke beech gap */
+    object-fit: contain; /* Image ko 35x35 box mein fit karega */
+}
+
+/* NEW: Text style for color */
+.logo-text {
+    color: var(--primary-green);
+}
+
+        .user-info-sidebar {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--rk-text-dark);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--rk-text-dark);
+            transition: background-color 0.2s, color 0.2s;
+            cursor: pointer;
+            border-left: 5px solid transparent;
+        }
+
+        .nav-link.active {
+            background-color: var(--rk-primary-blue);
+            color: var(--rk-white);
+            border-left: 5px solid var(--rk-primary-blue);
+            font-weight: bold;
+        }
+        
+        .nav-link:not(.active):hover {
+            background-color: #f1f1f1;
+            color: #5AA79F;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 250px;
+            flex-grow: 1;
+            padding: 0; 
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Header Bar (Top Bar) - Includes Logout */
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: var(--rk-white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .logout-section {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--rk-text-dark);
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .logout-section:hover {
+            background-color: var(--rk-light-blue);
+        }
+
+        /* Section Styling */
+        .section {
+            display: none;
+            background-color: var(--rk-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            margin: 20px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--rk-primary-blue);
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        /* Dashboard Insights */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .insight-card {
+            background-color: var(--rk-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Dashboard Attendance Clock & Punch Area */
+        .attendance-area {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .clock-container {
+            width: 250px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--rk-light-blue);
+        }
+        
+        .working-time-card {
+            flex-grow: 1;
+            min-width: 200px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        /* Buttons (Punch In/Out/Break) */
+        .btn-punch-in { background-color: var(--bano-qabil-green); color: var(--rk-white); font-size: 1.1rem; padding: 15px 30px;}
+        .btn-punch-out { background-color: var(--punch-out-red); color: var(--rk-white); font-size: 1.1rem; padding: 15px 30px;}
+        .btn-break { background-color: var(--break-orange); color: var(--rk-white); font-size: 1.1rem; padding: 15px 30px;}
+        .btn-update, .btn-reset { background-color: var(--rk-primary-blue); color: var(--rk-white); }
+        .btn-export { background-color: var(--bano-qabil-green); color: var(--rk-white); } /* Report Search button color */
+
+        /* Avatar Section */
+        .avatar-section {
+            background-color: var(--rk-light-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .avatar-section img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid var(--rk-white);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Table Styling */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        /* Report Table Header matching the green in the composite image */
+        .data-table th {
+            background-color: var(--bano-qabil-green); 
+            color: var(--rk-white);
+        }
+        
+        /* Time In/Late Indicators */
+        .time-indicator {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .on-time { background-color: var(--bano-qabil-green); }
+        .late { background-color: var(--punch-out-red); }
+        
+        /* Clock Face (Simplified CSS) */
+        .clock-face {
+            width: 150px;
+            height: 150px;
+            border: 4px solid var(--rk-primary-blue);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+        .hand {
+            position: absolute;
+            transform-origin: bottom center;
+            background: var(--rk-text-dark);
+            bottom: 50%;
+            left: 50%;
+        }
+        .hour-hand { width: 4px; height: 40px; margin-left: -2px; background: var(--rk-primary-blue); z-index: 10;}
+        .minute-hand { width: 3px; height: 60px; margin-left: -1.5px; background: var(--rk-text-dark); z-index: 9;}
+        .second-hand { width: 1px; height: 70px; margin-left: -0.5px; background: var(--punch-out-red); z-index: 8;}
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .auth-graphic-side { display: none; }
+            .auth-form-side { flex: none; width: 100%; padding: 30px; }
+            .auth-container { width: 95%; }
+            .register-grid { grid-template-columns: 1fr; }
+            .sidebar { transform: translateX(-100%); position: absolute; }
+            .main-content { margin-left: 0; }
+            .menu-toggle { display: block; }
+        }
+        
+        .menu-toggle { display: none; }
+        .sidebar.open { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <div class="view" id="login-view">
+        <div class="auth-container">
+            <div class="auth-nav-top">
+                <a href="#" class="active">Login</a>
+                <a href="#" onclick="showView('register-view')">Register</a>
+            </div>
+            
+            <div class="auth-form-side">
+                <h1 style="color: var(--bano-qabil-green);">Login</h1>
+                <p>Welcome back! Please enter your details to sign in.</p>
+                
+                <div class="input-group">
+                    <label>Employee ID / Email</label>
+                    <input type="text" placeholder="Enter ID or Email" id="login-id">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter Password" id="login-password">
+                </div>
+                
+                <a href="#" style="text-align: right; margin-bottom: 20px; font-size: 0.9rem; color: var(--rk-primary-blue);">Forgot Password?</a>
+                
+                <button class="btn btn-auth-primary" onclick="handleLogin()">Login</button>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Don't have an account? <a href="#" onclick="showView('register-view')" style="color: var(--bano-qabil-green); font-weight: bold;">Register Here</a>
+                </p>
+            </div>
+            
+            <div class="auth-graphic-side ">
+                <div class="rk-logo-large ">
+                    <img src="l.jpg" alt="">
+                </div>
+               
+                <p>"Attendance is the purest form of dedication."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="view" id="register-view" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-nav-top">
+                <a href="#" onclick="showView('login-view')">Login</a>
+                <a href="#" class="active">Register</a>
+            </div>
+            
+            <div class="auth-form-side">
+                <h1 style="color: var(--bano-qabil-green);">Register</h1>
+                <p>Welcome to the Attendance Registration. Please fill in the required information to activate your account.</p>
+                
+                <div class="register-grid">
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First Name" id="reg-first-name">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last Name" id="reg-last-name">
+                    </div>
+                    <div class="input-group">
+                        <label>Date of Birth</label>
+                        <input type="text" placeholder="DD/MM/YYYY" id="reg-dob">
+                    </div>
+                    <div class="input-group">
+                        <label>Employee ID (User ID)</label>
+                        <input type="text" placeholder="2020000" id="reg-id">
+                    </div>
+                    <div class="input-group">
+                        <label>Company Email ID</label>
+                        <input type="email" placeholder="email@company.com" id="reg-email">
+                    </div>
+                     <div class="input-group">
+                        <label>Shift Time</label>
+                        <select id="reg-shift">
+                            <option value="10:00:59 - 19:00:59">10:00:59 - 19:00:59</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Password" id="reg-password">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm Password" id="reg-confirm-password">
+                    </div>
+                    <div class="input-group">
+                        <label>Contact No.</label>
+                        <input type="text" placeholder="03XXXXXXXXX" id="reg-contact">
+                    </div>
+                    <div class="input-group">
+                        <label>Branch</label>
+                        <select id="reg-branch">
+                            <option>Hyderabad</option>
+                            <option>Karachi</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-auth-primary" onclick="handleRegister()">Register</button>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Already have an account? <a href="#" onclick="showView('login-view')" style="color: var(--bano-qabil-green); font-weight: bold;">Login Here</a>
+                </p>
+            </div>
+            
+            <div class="auth-graphic-side">
+                <div class="rk-logo-large">
+                      <img src="l.jpg" alt="">
+                </div>
+         
+                <p>"Attendance is the purest form of dedication."</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portal-container" id="portal-view" style="display: none;">
+        <div class="sidebar" id="sidebar">
+            <div class="logo-header">
+                <img src="lo.jpg" alt="">
+                <span class="logo-text">Bano Qabil Sahiwal</span>
+            </div>
+            <div class="user-info-sidebar">Jane Cooper</div>
+            <a class="nav-link active" data-target="dashboard-section">Dashboard</a>
+            <a class="nav-link" data-target="attendance-report-section">Attendance Report</a>
+            <a class="nav-link" data-target="my-account-section">My Account</a>
+            <a class="nav-link" data-target="password-setting-section">Password Setting</a>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                 <span class="menu-toggle" id="menu-toggle">☰</span>
+                 <a class="logout-section" href="#" onclick="handleLogout()">
+                    Logout 
+                    <span style="margin-left: 5px;">&#9737;</span> 
+                </a>
+            </div>
+
+            <div class="section active" id="dashboard-section">
+                <h2>Insights</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>On Time Percentage</h4>
+                        <p style="font-size: 2rem; color: var(--bano-qabil-green);">65%</p>
+                        <p style="color: var(--punch-out-red); font-size: 0.9rem;">-25% Compared to January</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Late Percentage</h4>
+                        <p style="font-size: 2rem; color: var(--punch-out-red);">35%</p>
+                        <p style="color: var(--bano-qabil-green); font-size: 0.9rem;">+25% Compared to January</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Total Break Hours / February</h4>
+                        <p style="font-size: 1.5rem;">00 Hours 40 Minutes 55 Seconds</p>
+                        <p style="color: var(--punch-out-red); font-size: 0.9rem;">-12% Compared to January</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4>Total Working Hours / February</h4>
+                        <p style="font-size: 1.5rem;">00 Hours 40 Minutes 55 Seconds</p>
+                        <p style="color: var(--bano-qabil-green); font-size: 0.9rem;">+32% Compared to January</p>
+                    </div>
+                </div>
+
+                <h2>Attendance</h2>
+                <div style="padding: 15px; border: 1px solid var(--rk-primary-blue); background-color: var(--rk-light-blue); border-radius: 4px; margin-bottom: 20px;">
+                    <h4 style="color: var(--rk-text-dark); margin-top: 0;">Attendance Lagane Ka Tareeka (How to Mark Attendance):</h4>
+                    <ol style="padding-left: 20px; margin: 0;">
+                        <li>Din ki shuruat mein **Punch In** button dabayein (jo hara/green button hai).</li>
+                        <li>Agar aapko break lena hai, to **Start Break** button dabayein. Break khatam hone par **Stop Break** dabayein.</li>
+                        <li>Jab aapka kaam poora ho jaye, to **Punch Out** button (jo laal/red ho jayega) dabayein.</li>
+                    </ol>
+                </div>
+                
+                <div class="attendance-area">
+                    <div class="clock-container">
+                        <div class="clock-face" id="clock-face">
+                            <div class="hand hour-hand" id="hour-hand"></div>
+                            <div class="hand minute-hand" id="minute-hand"></div>
+                            <div class="hand second-hand" id="second-hand"></div>
+                        </div>
+                        <div style="font-size: 1.5rem; font-weight: bold; margin-top: 10px;" id="digital-clock">00:00:00 PM</div>
+                    </div>
+
+                    <div style="flex-grow: 1; display: grid; gap: 15px;">
+                        <div class="working-time-card">
+                            <label>Working Hours</label>
+                            <p style="font-size: 1.2rem; font-weight: bold; color: var(--rk-primary-blue);" id="display-working-hours">0 Hr 00 Mins 00 Secs</p>
+                        </div>
+                        <div class="working-time-card">
+                            <label>Break Hours</label>
+                            <p style="font-size: 1.2rem; font-weight: bold; color: var(--break-orange);" id="display-break-hours">0 Hr 00 Mins 00 Secs</p>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 10px; align-items: center;">
+                            <button class="btn btn-punch-in" id="punch-button-dash" onclick="handlePunch()">Punch In</button>
+                            <button class="btn btn-break" id="break-button-dash" onclick="handleBreak()" style="display: none;">Start Break</button>
+                        </div>
+                        <p id="punch-status-message-dash" style="font-size: 1rem; font-weight: bold;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="attendance-report-section">
+                <h2 style="color: var(--bano-qabil-green);">Attendance Report for <span id="report-year">2025</span></h2> 
+                
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+                    <input type="text" placeholder="Search by Name/Date..." style="flex-grow: 1; max-width: 300px;">
+                    <button class="btn btn-export" style="background-color: var(--bano-qabil-green); margin: 0;" onclick="downloadReport()">Search</button>
+                    <button class="btn btn-export" style="margin-left: 20px; background-color: var(--rk-primary-blue);" onclick="downloadReport()">Export</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Student Name</th> 
+                            <th>Time In (Arrival)</th> 
+                            <th>Time Out</th>
+                            <th>Status</th> 
+                            <th>Working Hrs</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-report-body">
+                        <tr>
+                            <td>2025-01-25</td>
+                            <td>Jane Cooper</td>
+                            <td><span class="time-indicator on-time"></span>09:46 AM</td>
+                            <td>07:46 PM</td>
+                            <td style="color: var(--bano-qabil-green); font-weight: bold;">On Time</td> 
+                            <td>8 Hrs 40 Mins</td>
+                        </tr>
+                        <tr>
+                            <td>2025-01-24</td>
+                            <td>Jane Cooper</td>
+                            <td><span class="time-indicator late"></span>10:06 AM</td>
+                            <td>07:46 PM</td>
+                            <td style="color: var(--punch-out-red); font-weight: bold;">Late</td>
+                            <td>8 Hrs 40 Mins</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 15px; font-size: 0.9rem;">
+                    <span style="margin-right: 15px;"><span class="time-indicator on-time"></span> On Time</span>
+                    <span><span class="time-indicator late"></span> Late</span>
+                </div>
+            </div>
+
+            <div class="section" id="my-account-section">
+                <div class="avatar-section">
+                    <img src="https://via.placeholder.com/100" alt="Jane Cooper">
+                    <h3>Jane Cooper</h3>
+                    <p style="color: var(--rk-primary-blue);">UI/UX DESIGNER</p>
+                </div>
+                
+                <h2>Account Details</h2>
+                <div class="register-grid">
+                    <div class="input-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="acc-id" value="2020000" disabled>
+                    </div>
+                    <div class="input-group">
+                        <label>Company Email ID</label>
+                        <input type="email" id="acc-email" value="jane.cooper@rahulkumar.com" disabled>
+                    </div>
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" id="acc-name-first" value="Jane">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" id="acc-name-last" value="Cooper">
+                    </div>
+                    <div class="input-group">
+                        <label>Date of Birth</label>
+                        <input type="text" id="acc-dob" value="08-01-1997">
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="acc-gender">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Contact No.</label>
+                        <input type="text" id="acc-phone" value="0987654321">
+                    </div>
+                    <div class="input-group">
+                        <label>Shift Time</label>
+                        <select id="acc-shift">
+                            <option value="10:00:59 - 19:00:59">10:00:59 - 19:00:59</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Role</label>
+                        <select id="acc-role">
+                            <option value="UI/UX DESIGNER">UI/UX DESIGNER</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Branch</label>
+                        <select id="acc-branch">
+                            <option value="Hyderabad">Hyderabad</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Address</label>
+                        <input type="text" id="acc-address" value="Madhapur, Hyderabad">
+                    </div>
+                    <div class="input-group">
+                        <label>Joined Date</label>
+                        <input type="text" id="acc-joined" value="25-06-2020" disabled>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 20px;">
+                    <button class="btn btn-update" onclick="updateAccountDetails()">Update</button>
+                </div>
+            </div>
+
+            <div class="section" id="password-setting-section">
+                <div class="avatar-section">
+                    <img src="https://via.placeholder.com/100" alt="Jane Cooper">
+                    <h3>Jane Cooper</h3>
+                    <p style="color: var(--rk-primary-blue);">UI/UX DESIGNER</p>
+                </div>
+                
+                <h2>Password Setting</h2>
+                <div style="max-width: 500px; margin: 0 auto;">
+                    <div class="input-group">
+                        <label>Old Password</label>
+                        <input type="password" placeholder="Enter Old Password" id="old-password">
+                    </div>
+                    <div class="input-group">
+                        <label>New Password</label>
+                        <input type="password" placeholder="Enter New Password" id="new-password">
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Enter Confirm Password" id="confirm-password">
+                    </div>
+                    <div style="text-align: right; margin-top: 30px;">
+                        <button class="btn" style="background-color: var(--rk-text-secondary); color: var(--rk-white);" onclick="alert('Cancelled')">Cancel</button>
+                        <button class="btn btn-reset" onclick="resetPassword()">Reset Password</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ====================================
+           JavaScript: Core Logic and View Management
+           ==================================== */
+        
+        let isPunchedIn = localStorage.getItem('isPunchedIn') === 'true';
+        let isBreak = localStorage.getItem('isBreak') === 'true';
+        let punchInTimeStr = localStorage.getItem('punchInTimeStr');
+        let punchInTime = localStorage.getItem('punchInTime') ? new Date(localStorage.getItem('punchInTime')) : null;
+        let breakStartTime = localStorage.getItem('breakStartTime') ? new Date(localStorage.getItem('breakStartTime')) : null;
+        let totalBreakMs = parseInt(localStorage.getItem('totalBreakMs') || 0);
+
+        // --- View Switching Logic ---
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.style.display = 'none';
+            });
+            document.getElementById(viewId).style.display = 'flex';
+            
+            // Re-initialize portal specific UI elements when switching to dashboard
+            if (viewId === 'portal-view') {
+                updateAttendanceUI();
+            }
+        }
+        
+        // --- Authentication Handlers ---
+        function handleLogin() {
+            // Simple validation for demo
+            const id = document.getElementById('login-id').value;
+            const pass = document.getElementById('login-password').value;
+            
+            if (id && pass) {
+                // In a real app, this would check credentials against a server.
+                showView('portal-view');
+                alert('Login Successful! Welcome to the Dashboard.');
+            } else {
+                alert('Please enter Employee ID/Email and Password.');
+            }
+        }
+
+        function handleRegister() {
+            // Simple validation for demo
+            const pass = document.getElementById('reg-password').value;
+            const confirmPass = document.getElementById('reg-confirm-password').value;
+            
+            if (pass !== confirmPass) {
+                alert('Error: Passwords do not match!');
+                return;
+            }
+            if (!document.getElementById('reg-email').value) {
+                 alert('Error: Please fill in all required fields.');
+                return;
+            }
+            
+            // If successful, simulate registration and switch to login
+            alert('Registration Successful! Please log in.');
+            showView('login-view');
+        }
+
+        function handleLogout() {
+            // Clear attendance state on logout
+            localStorage.clear();
+            isPunchedIn = false;
+            isBreak = false;
+            totalBreakMs = 0;
+            
+            showView('login-view');
+        }
+
+        // --- Navigation and Responsiveness ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                sections.forEach(s => s.classList.remove('active'));
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+                if (window.innerWidth <= 992) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        });
+
+        if (menuToggle) { // Check if element exists (only exists in portal-view)
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+        }
+        
+        // --- Clock and Time Functions ---
+        function updateTime() {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const timeStr = now.toLocaleTimeString('en-US', timeOptions);
+            const digitalClock = document.getElementById('digital-clock');
+            
+            if (digitalClock && document.getElementById('dashboard-section').classList.contains('active')) {
+                digitalClock.textContent = timeStr;
+            
+                // Analog Clock Logic
+                const sec = now.getSeconds();
+                const min = now.getMinutes();
+                const hr = now.getHours() % 12;
+
+                document.getElementById('second-hand').style.transform = `rotate(${sec * 6 + 180}deg)`;
+                document.getElementById('minute-hand').style.transform = `rotate(${(min * 6) + (sec * 0.1) + 180}deg)`;
+                document.getElementById('hour-hand').style.transform = `rotate(${(hr * 30) + (min * 0.5) + 180}deg)`;
+            
+                updateAttendanceTimes();
+            }
+        }
+        
+        function updateAttendanceTimes() {
+            const now = new Date();
+            let currentWorkingMs = 0;
+            let currentTotalBreakMs = totalBreakMs;
+
+            if (isPunchedIn && punchInTime) {
+                if (isBreak && breakStartTime) {
+                    currentWorkingMs = breakStartTime.getTime() - punchInTime.getTime();
+                    currentTotalBreakMs += now.getTime() - breakStartTime.getTime();
+                } else {
+                    currentWorkingMs = now.getTime() - punchInTime.getTime() - totalBreakMs;
+                }
+            }
+
+            const formatTime = (ms) => {
+                const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+                const H = Math.floor(totalSeconds / 3600);
+                const M = Math.floor((totalSeconds % 3600) / 60);
+                const S = totalSeconds % 60;
+                return `${H} Hrs ${M.toString().padStart(2, '0')} Mins ${S.toString().padStart(2, '0')} Secs`;
+            };
+
+            const displayWorking = document.getElementById('display-working-hours');
+            const displayBreak = document.getElementById('display-break-hours');
+
+            if (displayWorking && displayBreak) {
+                displayWorking.textContent = formatTime(currentWorkingMs);
+                displayBreak.textContent = formatTime(currentTotalBreakMs);
+            }
+        }
+        
+        setInterval(updateTime, 1000); // Start clock ticker
+        
+        // --- Attendance Logic ---
+        const punchButtonDash = document.getElementById('punch-button-dash');
+        const breakButtonDash = document.getElementById('break-button-dash');
+        const punchStatusMessageDash = document.getElementById('punch-status-message-dash');
+        const reportBody = document.getElementById('attendance-report-body');
+        
+        function updateAttendanceUI() {
+            // Check if UI elements exist before updating (they only exist in portal-view)
+            if (!punchButtonDash) return;
+
+            if (isPunchedIn) {
+                // PUNCHED IN STATE
+                punchButtonDash.textContent = 'Punch Out';
+                punchButtonDash.className = 'btn btn-punch-out';
+                breakButtonDash.style.display = 'inline-block';
+                punchStatusMessageDash.textContent = `PUNCHED IN since ${punchInTimeStr}.`;
+                punchStatusMessageDash.style.color = 'var(--bano-qabil-green)';
+                
+                if (isBreak) {
+                    breakButtonDash.textContent = 'Stop Break';
+                    breakButtonDash.style.backgroundColor = 'var(--break-orange)';
+                    punchStatusMessageDash.textContent = `ON BREAK. Click 'Stop Break' to resume work.`;
+                } else {
+                    breakButtonDash.textContent = 'Start Break';
+                    breakButtonDash.style.backgroundColor = 'var(--rk-primary-blue)';
+                }
+
+            } else {
+                // PUNCHED OUT STATE
+                punchButtonDash.textContent = 'Punch In';
+                punchButtonDash.className = 'btn btn-punch-in';
+                breakButtonDash.style.display = 'none';
+                punchStatusMessageDash.textContent = 'You are currently PUNCHED OUT.';
+                punchStatusMessageDash.style.color = 'var(--punch-out-red)';
+            }
+        }
+        
+        function handlePunch() {
+            const now = new Date();
+            const name = "Jane Cooper"; 
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const dateOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            const timeStr = now.toLocaleTimeString('en-US', timeOptions);
+            const dateStr = now.toLocaleDateString('en-CA', dateOptions).replace(/\//g, '-');
+
+            if (!isPunchedIn) {
+                // PUNCH IN
+                isPunchedIn = true;
+                punchInTimeStr = timeStr;
+                punchInTime = now;
+                localStorage.setItem('punchInTimeStr', punchInTimeStr);
+                localStorage.setItem('punchInTime', punchInTime.toString());
+                localStorage.setItem('isPunchedIn', 'true');
+                alert(`PUNCH IN Successful! Time: ${timeStr}`);
+            } else {
+                // PUNCH OUT
+                if (isBreak) {
+                    handleBreak(); 
+                }
+                
+                const finalPunchOutTime = now;
+                const totalWorkingMs = finalPunchOutTime.getTime() - punchInTime.getTime() - totalBreakMs;
+                
+                const totalSeconds = Math.max(0, Math.floor(totalWorkingMs / 1000));
+                const H = Math.floor(totalSeconds / 3600);
+                const M = Math.floor((totalSeconds % 3600) / 60);
+                const workingHrsStr = `${H} Hrs ${M.toString().padStart(2, '0')} Mins`; 
+                const breakHrsStr = `${Math.floor(totalBreakMs / 3600000)} Hrs ${Math.floor((totalBreakMs % 3600000) / 60000)} Mins`;
+
+                const status = (punchInTime.getHours() < 10) ? 'On Time' : 'Late'; 
+                addAttendanceToReport({
+                    date: dateStr,
+                    studentName: name, 
+                    timeIn: punchInTimeStr,
+                    timeOut: timeStr,
+                    breakHours: breakHrsStr, 
+                    workingHours: workingHrsStr,
+                    status: status
+                });
+
+                // Reset state
+                isPunchedIn = false;
+                isBreak = false;
+                totalBreakMs = 0;
+                localStorage.removeItem('isPunchedIn');
+                localStorage.removeItem('isBreak');
+                localStorage.removeItem('punchInTime');
+                localStorage.removeItem('punchInTimeStr');
+                
+                alert(`PUNCH OUT Successful! Total Worked: ${workingHrsStr}`);
+            }
+            updateAttendanceUI();
+        }
+
+        function handleBreak() {
+            if (!isPunchedIn) { alert('You must PUNCH IN first!'); return; }
+            
+            const now = new Date();
+            isBreak = !isBreak;
+            localStorage.setItem('isBreak', isBreak);
+            
+            if (isBreak) {
+                // START BREAK
+                breakStartTime = now;
+                localStorage.setItem('breakStartTime', breakStartTime.toString());
+                alert('Break Started!');
+            } else {
+                // STOP BREAK
+                if (breakStartTime) {
+                    const currentBreakDuration = now.getTime() - breakStartTime.getTime();
+                    totalBreakMs += currentBreakDuration;
+                    localStorage.setItem('totalBreakMs', totalBreakMs);
+                    localStorage.removeItem('breakStartTime');
+                    breakStartTime = null;
+                }
+                alert('Break Ended!');
+            }
+            updateAttendanceUI();
+        }
+
+
+        function addAttendanceToReport(entry) {
+            if (!reportBody) return;
+            const timeIndicatorClass = entry.status === 'On Time' ? 'on-time' : 'late';
+            const statusColor = entry.status === 'On Time' ? 'var(--bano-qabil-green)' : 'var(--punch-out-red)';
+            const newRow = reportBody.insertRow(0); 
+            newRow.innerHTML = `
+                <td>${entry.date}</td>
+                <td>${entry.studentName}</td>
+                <td><span class="time-indicator ${timeIndicatorClass}"></span>${entry.timeIn}</td>
+                <td>${entry.timeOut}</td>
+                <td style="color: ${statusColor}; font-weight: bold;">${entry.status}</td>
+                <td>${entry.workingHours}</td>
+            `;
+        }
+
+        // --- Account & Password Handlers ---
+        
+        function updateAccountDetails() {
+            alert(`Account Details Updated for: ${document.getElementById('acc-name-first').value} (Demo)`);
+        }
+
+        function resetPassword() {
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+            
+            if (newPass !== confirmPass) {
+                alert('Error: New Password and Confirm Password do not match!');
+                return;
+            }
+            alert('Password Reset Successful! (Demo)');
+        }
+
+        function downloadReport() {
+            alert('Attendance report export functionality triggered. (Demo)');
+        }
+        
+        // --- Initialization ---
+        document.getElementById('report-year').textContent = new Date().getFullYear();
+        showView('login-view'); // Start the application on the Login page
+    </script>
+</body>
+</html>

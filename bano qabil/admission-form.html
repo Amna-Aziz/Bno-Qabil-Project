@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          :root {
+            /* User-Defined Colors */
+            --color-primary-dark: rgb(1, 104, 50); /* Dark Green */
+            --color-primary-light: rgb(44, 142, 132); /* Teal */
+            --color-accent: #ffae00; /* Orange/Yellow */
+            --color-text-light: #ffffff;
+            --color-text-dark: #333333;
+            --color-section-bg: #f7f7f7;
+            --color-border: #e0e0e0;
+            --color-dropdown-bg: #ffffff;
+            
+            /* Gradient for Hero and Sections */
+            --gradient-main: linear-gradient(135deg, rgba(44, 142, 132, 1) 0%, rgba(1, 104, 50, 1) 100%);
+            --gradient-light: linear-gradient(90deg, #f0fdf9, #e0f6f3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { line-height: 1.6; background-color: var(--color-section-bg); }
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+
+        /* Typography & Layout */
+        h2 { font-size: 2.2rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 10px; text-align: center; }
+        .section-title-sub { font-size: 0.9rem; color: var(--color-primary-light); text-align: center; font-weight: 600; margin-bottom: 40px; letter-spacing: 2px; text-transform: uppercase; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; position: relative; }
+        .grid-3-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .stay-update-btn {
+            background-color: var(--color-accent); color: var(--color-text-dark); border: none; padding: 14px 35px;
+            font-size: 1.1rem; font-weight: 700; cursor: pointer; border-radius: 50px; transition: all 0.3s ease;
+        }
+         /* A. Admission Form Styling */
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: var(--color-dropdown-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--color-primary-light);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            margin-bottom: 5px;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--color-primary-light);
+            outline: none;
+        }
+        .form-group .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+     
+
+      
+        
+       
+    </style>
+</head>
+<body>
+    <section id="admission-form" style="background-color: white;">
+        <div class="container">
+            <p class="section-title-sub">Start Your Career</p>
+            <h2>Bano Qabil Admission Form</h2>
+            
+            <form class="form-container">
+                <div class="form-group">
+                    <label>Candidate Information</label>
+                    <div class="grid-2">
+                        <input type="text" placeholder="Full Name (As per CNIC/B-Form)" required>
+                        <input type="text" placeholder="Father's Name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Details</label>
+                    <div class="grid-2">
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number (WhatsApp)" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Educational Background</label>
+                    <div class="grid-2">
+                        <select required>
+                            <option value="">Select Highest Qualification</option>
+                            <option value="matric">Matric/O-Level</option>
+                            <option value="inter">Intermediate/A-Level</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree or Higher</option>
+                        </select>
+                        <input type="text" placeholder="Year of Passing" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="course-select">Preferred Course</label>
+                    <select id="course-select" required>
+                        <option value="">Select a Course of Interest</option>
+                        <option value="web">Web Development (MERN Stack)</option>
+                        <option value="design">Graphics Designing & UI/UX</option>
+                        <option value="marketing">Digital Marketing & SEO</option>
+                        <option value="data">Data Science (New Batch)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivation">Why do you want to join Bano Qabil?</label>
+                    <textarea id="motivation" rows="4" placeholder="Briefly write your motivation (Max 150 words)" required></textarea>
+                </div>
+
+                <button type="submit" class="stay-update-btn" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
