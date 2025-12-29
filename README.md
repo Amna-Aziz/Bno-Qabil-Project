@@ -1,0 +1,1 @@
+"Bano Qabil is a flagship youth empowerment initiative by Alkhidmat Foundation Pakistan. This project aims to bridge the digital divide by providing merit-based, free-of-cost IT scholarships to thousands of students. From Web Development to Cybersecurity, we equip the next generation with in-demand skills, fostering economic growth and professional excellence across the nation.
