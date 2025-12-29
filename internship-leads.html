@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Leads Management - Full CRUD</title>
+    <style>
+        /* ====================================
+           CSS: Root Variables (As Requested)
+           ==================================== */
+        
+        :root {
+            /* Aapke diye gaye variables (Bano Qabil Green: #016832) */
+            --rk-primary-blue: #016832;         
+            --rk-light-blue: #e8f4ff;           
+            --rk-white: #ffffff;
+            --rk-text-dark: #212529;
+            --rk-text-secondary: #6c757d;
+            --bano-qabil-green: #016832;        
+            --punch-out-red: #dc3545;           
+            --break-orange: #ff9800;
+            --border-color: #dee2e6;
+            --rk-logo-blue: #3665a3;            
+        }
+
+        /* --- Basic Layout for Standalone View --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--rk-light-blue);
+            color: var(--rk-text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .portal-container {
+            width: 95%;
+            max-width: 1200px;
+            padding: 20px 0;
+        }
+
+        /* Section Header */
+        .main-section h2 {
+            color: var(--rk-primary-blue);
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        /* --- Global Form & Button Styles --- */
+        input[type="text"], input[type="email"], input[type="search"], select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        /* =======================================
+           Leads Section Styles (Existing styles retained)
+           ======================================= */
+        
+        .leads-insights {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .insight-card {
+            flex: 1 1 200px;
+            background-color: var(--rk-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--bano-qabil-green);
+        }
+
+        .insight-card .value { font-size: 2.5rem; font-weight: 700; color: var(--rk-text-dark); }
+        .insight-card .label { font-size: 1rem; color: var(--rk-text-secondary); }
+
+        .card-total { border-left-color: var(--rk-logo-blue); }
+        .card-new { border-left-color: var(--bano-qabil-green); }
+        .card-review { border-left-color: var(--break-orange); }
+        .card-hired { border-left-color: var(--bano-qabil-green); }
+
+        .leads-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            flex-wrap: wrap; 
+            gap: 15px;
+        }
+
+        .action-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            flex-grow: 1;
+        }
+
+        .action-filters select,
+        .action-filters input[type="search"] { flex: 1 1 150px; min-width: 150px; }
+
+        .btn-add-lead {
+            background-color: var(--rk-primary-blue);
+            color: var(--rk-white);
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+        
+        .leads-table-container {
+            background-color: var(--rk-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        .leads-table {
+            width: 100%;
+            min-width: 800px; 
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .leads-table th {
+            background-color: var(--bano-qabil-green);
+            color: var(--rk-white);
+            text-align: left;
+            padding: 12px 15px;
+        }
+
+        .leads-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .leads-table tr:hover { background-color: var(--rk-light-blue); }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .status-pending { background-color: #fce8a6; color: #b07e00; }
+        .status-interview { background-color: #a6e4ff; color: #005a8f; }
+        .status-rejected { background-color: #f7b0b8; color: var(--punch-out-red); }
+        .status-hired { background-color: #b0f5b0; color: var(--bano-qabil-green); }
+        
+        /* Table Actions */
+        .table-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 1rem;
+            color: var(--rk-text-secondary);
+            transition: color 0.2s;
+        }
+        .table-actions button:hover {
+            color: var(--rk-primary-blue);
+        }
+
+        /* =======================================
+           Modal Styles (New Lead Form)
+           ======================================= */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); 
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: var(--rk-white);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--punch-out-red);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-content h3 {
+            color: var(--rk-primary-blue);
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-save { background-color: var(--bano-qabil-green); color: var(--rk-white); }
+        .btn-cancel { background-color: var(--rk-text-secondary); color: var(--rk-white); }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .leads-action-bar { flex-direction: column; align-items: stretch; }
+            .action-filters { flex-direction: column; }
+            .action-filters select, .action-filters input[type="search"] { width: 100%; min-width: auto; }
+            .btn-add-lead { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        
+        <div class="main-section" id="internship-leads-section">
+            <h2>Internship Leads Management</h2>
+            
+            <div class="leads-insights">
+                <div class="insight-card card-total">
+                    <div class="label">Total Leads</div>
+                    <div class="value" id="total-leads-count">3</div>
+                </div>
+                <div class="insight-card card-new">
+                    <div class="label">New Leads Today</div>
+                    <div class="value" id="new-leads-count">0</div>
+                </div>
+                <div class="insight-card card-review">
+                    <div class="label">Leads in Review</div>
+                    <div class="value" id="review-leads-count">2</div>
+                </div>
+                <div class="insight-card card-hired">
+                    <div class="label">Hired (Closed)</div>
+                    <div class="value" id="hired-leads-count">1</div>
+                </div>
+            </div>
+            
+            <div class="leads-action-bar">
+                <div class="action-filters">
+                    <input type="search" id="leads-search" placeholder="Search by Name, Contact...">
+                    <select id="course-filter">
+                        <option value="">Filter by Course</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="">Filter by Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Hired">Hired</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <button class="btn btn-add-lead" onclick="showAddLeadModal()">+ Add New Lead</button>
+            </div>
+            
+            <div class="leads-table-container">
+                <table class="leads-table">
+                    <thead>
+                        <tr>
+                            <th>Lead ID</th>
+                            <th>Candidate Name</th>
+                            <th>Course</th>
+                            <th>Contact</th>
+                            <th>Source</th>
+                            <th>Date Applied</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="leadModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Add New Internship Lead</h3>
+            
+            <form id="leadForm">
+                <input type="hidden" id="lead-id-input" value="">
+
+                <div class="input-group">
+                    <label for="name">Candidate Name</label>
+                    <input type="text" id="name-input" required>
+                </div>
+                <div class="input-group">
+                    <label for="course">Course</label>
+                    <select id="course-input" required>
+                        <option value="">Select Course</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="contact">Contact (Phone or Email)</label>
+                    <input type="text" id="contact-input" required>
+                </div>
+                <div class="input-group">
+                    <label for="source">Source</label>
+                    <input type="text" id="source-input" placeholder="e.g., Website, Referral" required>
+                </div>
+                <div class="input-group">
+                    <label for="status">Status</label>
+                    <select id="status-input" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Interview">Interview Scheduled</option>
+                        <option value="Hired">Hired</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-save" id="save-button">Save Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data structure to hold leads
+        let leadsData = [
+            { id: 1001, name: "Ayesha Zafar", course: "Web Development", contact: "0300-1234567", source: "Referral", date: "2025-12-01", status: "Hired" },
+            { id: 1002, name: "Jane Cooper", course: "Graphic Design", contact: "jane@example.com", source: "Website", date: "2025-12-10", status: "Interview" },
+            { id: 1003, name: "Usman Ali", course: "Digital Marketing", contact: "0321-9876543", source: "Pending", date: "2025-12-13", status: "Pending" }
+        ];
+
+        let nextLeadId = 1004;
+
+        // Elements
+        const leadsTableBody = document.getElementById('leads-table-body');
+        const modal = document.getElementById('leadModal');
+        const form = document.getElementById('leadForm');
+        const modalTitle = document.getElementById('modal-title');
+        const leadIdInput = document.getElementById('lead-id-input');
+        
+        // --- Utility Functions ---
+
+        function getStatusClass(status) {
+            if (status.includes('Hired')) return 'status-hired';
+            if (status.includes('Interview')) return 'status-interview';
+            if (status.includes('Rejected')) return 'status-rejected';
+            return 'status-pending';
+        }
+
+        // --- Render Functions ---
+
+        function renderLeads() {
+            leadsTableBody.innerHTML = '';
+            
+            // Insight Card Update
+            document.getElementById('total-leads-count').textContent = leadsData.length;
+            document.getElementById('hired-leads-count').textContent = leadsData.filter(l => l.status === 'Hired').length;
+            document.getElementById('review-leads-count').textContent = leadsData.filter(l => l.status === 'Interview' || l.status === 'Pending').length;
+            // New Leads Today requires Date logic, currently hardcoded 0.
+
+            leadsData.forEach(lead => {
+                const row = leadsTableBody.insertRow();
+                row.setAttribute('data-id', lead.id);
+                
+                const statusClass = getStatusClass(lead.status);
+
+                row.innerHTML = `
+                    <td>${lead.id}</td>
+                    <td>${lead.name}</td>
+                    <td>${lead.course}</td>
+                    <td>${lead.contact}</td>
+                    <td>${lead.source}</td>
+                    <td>${lead.date}</td>
+                    <td><span class="status-badge ${statusClass}">${lead.status}</span></td>
+                    <td class="table-actions">
+                        <button title="Edit" data-action="edit">📝</button>
+                        <button title="Delete" data-action="delete">🗑️</button>
+                    </td>
+                `;
+            });
+        }
+
+        // --- Modal Control Functions ---
+
+        function showAddLeadModal() {
+            modalTitle.textContent = "Add New Internship Lead";
+            leadIdInput.value = ''; // Clear ID for add mode
+            form.reset();
+            modal.style.display = 'block';
+        }
+
+        function showEditLeadModal(lead) {
+            modalTitle.textContent = `Edit Lead ID: ${lead.id}`;
+            leadIdInput.value = lead.id;
+            
+            // Populate form fields
+            document.getElementById('name-input').value = lead.name;
+            document.getElementById('course-input').value = lead.course;
+            document.getElementById('contact-input').value = lead.contact;
+            document.getElementById('source-input').value = lead.source;
+            document.getElementById('status-input').value = lead.status.includes('Interview') ? 'Interview' : lead.status; // Simplify status for select
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // --- CRUD Logic ---
+
+        function saveLead(e) {
+            e.preventDefault();
+
+            const isEdit = leadIdInput.value !== '';
+            const id = isEdit ? parseInt(leadIdInput.value) : nextLeadId;
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            
+            const newLeadData = {
+                id: id,
+                name: document.getElementById('name-input').value,
+                course: document.getElementById('course-input').value,
+                contact: document.getElementById('contact-input').value,
+                source: document.getElementById('source-input').value,
+                date: dateStr,
+                status: document.getElementById('status-input').value
+            };
+
+            if (isEdit) {
+                // Update existing lead
+                const index = leadsData.findIndex(l => l.id === id);
+                if (index !== -1) {
+                    leadsData[index] = { ...leadsData[index], ...newLeadData };
+                    alert(`Lead ID ${id} Updated Successfully!`);
+                }
+            } else {
+                // Add new lead
+                leadsData.push(newLeadData);
+                nextLeadId++;
+                alert(`New Lead Added! ID: ${id}`);
+            }
+
+            closeModal();
+            renderLeads();
+        }
+
+        function deleteLead(id) {
+            if (confirm(`Are you sure you want to delete Lead ID ${id}? This action cannot be undone.`)) {
+                leadsData = leadsData.filter(lead => lead.id !== id);
+                alert(`Lead ID ${id} Deleted.`);
+                renderLeads();
+            }
+        }
+
+        // --- Event Listeners ---
+
+        // Form submission (Save/Update)
+        form.addEventListener('submit', saveLead);
+
+        // Table Action buttons (Edit/Delete)
+        leadsTableBody.addEventListener('click', function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+
+            const row = button.closest('tr');
+            const id = parseInt(row.getAttribute('data-id'));
+            const lead = leadsData.find(l => l.id === id);
+
+            if (button.getAttribute('data-action') === 'edit') {
+                showEditLeadModal(lead);
+            } else if (button.getAttribute('data-action') === 'delete') {
+                deleteLead(id);
+            }
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+
+        // Initial Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLeads();
+        });
+
+    </script>
+</body>
+</html>

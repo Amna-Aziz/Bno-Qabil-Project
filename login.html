@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Login / Sign Up / Forgot Password</title>
+    <style>
+        /* ====================================
+            CSS: Root Variables & Global Reset
+            ==================================== */
+        
+        :root {
+            --primary-color: #016832; /* Bano Qabil Green */
+            --background-light: #f5f7fa;
+            --card-background: #ffffff;
+            --text-dark: #333;
+            --text-muted: #6c757d;
+            --border-light: #e9ecef;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* --- Card Container --- */
+        .auth-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px;
+            height: auto; 
+            background: var(--card-background);
+            border-radius: 10px;
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        /* --- Branding Side (Image/Color Block) --- */
+        .auth-branding {
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* --- NEW: Logo Styles --- */
+        .logo-container {
+            /* Adjust margin to give space before H2 */
+            margin-bottom: 60px; 
+            /* To ensure centering in the flex parent */
+            display: flex; 
+            justify-content: center;
+        }
+
+        .logo-image {
+            width: 140px; /* Size of the logo */
+            height: 140px;
+            /* CRITICAL: Make it circular */
+            border-radius: 50%; 
+            /* Add white border for contrast */
+            border: 3px solid var(--card-background); 
+            object-fit: cover; /* Ensures image covers the area without stretching */
+        }
+        
+        .auth-branding h2 {
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .auth-branding p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        /* --- Form Side --- */
+        .auth-form-area {
+            padding: 35px 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            position: relative;
+        }
+
+        /* --- Form Switcher Animation --- */
+        .form-content-wrap {
+            overflow: hidden;
+            width: 100%;
+            transition: height 0.4s ease-out; 
+        }
+
+        .form-switcher {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 300%; 
+        }
+
+        .form-section {
+            width: 33.333%;
+            flex-shrink: 0;
+            padding-top: 10px; 
+        }
+        
+        /* --- Input and Button Styles --- */
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(1, 104, 50, 0.2);
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            width: 100%;
+            padding: 12px;
+            margin-top: 45px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #005028; 
+        }
+        
+        /* --- Helper Styles --- */
+        .auth-header {
+            margin-bottom: 20px;
+        }
+        
+        .auth-header h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .auth-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .link-switch-tab {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .link-switch-tab a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .link-switch-tab a:hover {
+            text-decoration: underline;
+        }
+        
+        /* --- Register Form Grid --- */
+        .register-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .register-grid .input-group:nth-child(5), 
+        .register-grid .input-group:nth-child(6) { 
+            grid-column: span 2;
+        }
+        
+        /* --- Back to Login Link in Forgot Password --- */
+        .back-to-login {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design (Mobile First) --- */
+        @media (max-width: 768px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                box-shadow: none; 
+            }
+            
+            .auth-branding {
+                display: none; 
+            }
+            
+            .auth-form-area {
+                padding: 30px 25px;
+            }
+            
+            .form-section {
+                width: 100%; 
+            }
+            
+            .form-switcher {
+                width: 300%; 
+            }
+            
+            .register-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-grid .input-group {
+                grid-column: span 1 !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper" id="auth-wrapper">
+        
+        <div class="auth-branding">
+            
+            <div class="logo-container">
+                <img src="l.jpg" alt="Bano Qabil Logo" class="logo-image">
+                </div>
+            
+            <h2>Welcome to Bano Qabil Portal</h2>
+            <p>Your journey begins here. Access your dashboard or register to join our programs.</p>
+            <div style="margin-top: 30px; border: 2px solid white; padding: 10px 20px; border-radius: 5px; font-weight: bold;">
+                THE FUTURE IS CALLING
+            </div>
+        </div>
+        
+        <div class="auth-form-area">
+            
+            <div class="auth-header">
+                <h1 id="form-title">Login</h1>
+                <p id="form-subtitle">Enter your credentials to access your account.</p>
+            </div>
+
+            <div class="form-content-wrap" id="form-content-wrap">
+                <div class="form-switcher" id="form-switcher">
+                    
+                    <div class="form-section" id="login-section">
+                        <form onsubmit="event.preventDefault(); handleLogin()">
+                            <div class="input-group">
+                                <label for="login-email">Email ID</label>
+                                <input type="email" id="login-email" placeholder="e.g. name@company.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" placeholder="Password" required>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 0.85rem;">
+                                <label style="margin: 0; font-weight: normal;"><input type="checkbox"> Remember me</label>
+                                <a href="#" onclick="switchForm('forgot-password'); return false;" style="color: var(--primary-color); font-weight: 500;">Forgot Password?</a>
+                            </div>
+                            
+                            <button class="btn-primary" type="submit">LOGIN SECURELY</button>
+                        </form>
+                    </div>
+
+                    <div class="form-section" id="register-section">
+                        <form onsubmit="event.preventDefault(); handleRegister()">
+                            <div class="register-grid">
+                                <div class="input-group">
+                                    <label for="reg-first-name">First Name</label>
+                                    <input type="text" id="reg-first-name" placeholder="First Name" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-last-name">Last Name</label>
+                                    <input type="text" id="reg-last-name" placeholder="Last Name" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-dob">Date of Birth</label>
+                                    <input type="date" id="reg-dob" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-gender">Gender</label>
+                                    <select id="reg-gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-contact">Contact Number</label>
+                                    <input type="text" id="reg-contact" placeholder="03xx-xxxxxxx" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-email">Company Email ID</label>
+                                    <input type="email" id="reg-email" placeholder="name@company.com" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-password">Password</label>
+                                    <input type="password" id="reg-password" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-confirm-password">Confirm Password</label>
+                                    <input type="password" id="reg-confirm-password" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-shift">Shift Time</label>
+                                    <select id="reg-shift" required>
+                                        <option value="10:00:59 - 19:00:59">10:00 AM - 07:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="reg-role">Role</label>
+                                    <select id="reg-role" required>
+                                        <option value="">Select Role</option>
+                                        <option value="Trainee">Intern / Trainee</option>
+                                        <option value="Manager">Manager</option>
+                                        <option value="Admin">Admin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary" type="submit">CREATE ACCOUNT</button>
+                        </form>
+                    </div>
+                    
+                    <div class="form-section" id="forgot-password-section">
+                        <form onsubmit="event.preventDefault(); handleResetPassword()">
+                            <p style="margin-bottom: 25px; color: var(--text-muted);">
+                                We will send a password reset link to the email address associated with your account.
+                            </p>
+                            <div class="input-group">
+                                <label for="reset-email">Your Registered Email ID</label>
+                                <input type="email" id="reset-email" placeholder="Enter Company Email ID" required>
+                            </div>
+                            
+                            <button class="btn-primary" type="submit">SEND RESET LINK</button>
+                        </form>
+                        
+                        <a href="#" onclick="switchForm('login'); return false;" class="back-to-login" style="color: var(--text-muted);">
+                            ← Back to Login
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            
+            <p class="link-switch-tab" id="bottom-switch-container">
+                <span id="bottom-switch-text">Don't have an account?</span> 
+                <a href="#" onclick="toggleFormFromBottom(event)" id="bottom-switch-link">Sign Up now</a>
+            </p>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- View Switching Logic and Height Management ---
+        
+        const formSwitcher = document.getElementById('form-switcher');
+        const formContentWrap = document.getElementById('form-content-wrap'); 
+        const loginSection = document.getElementById('login-section');
+        const registerSection = document.getElementById('register-section');
+        const forgotPasswordSection = document.getElementById('forgot-password-section'); // New Reference
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const bottomSwitchContainer = document.getElementById('bottom-switch-container'); // Container for hide/show
+        const bottomSwitchText = document.getElementById('bottom-switch-text');
+        const bottomSwitchLink = document.getElementById('bottom-switch-link');
+
+        let currentForm = 'login'; 
+        
+        function setFormWrapperHeight(targetSection) {
+            requestAnimationFrame(() => {
+                const height = targetSection.offsetHeight; 
+                formContentWrap.style.height = `${height}px`;
+            });
+        }
+
+
+        function switchForm(target) {
+            if (target === currentForm) return;
+
+            const sectionWidth = loginSection.offsetWidth;
+            
+            // 1. Handle Form Transformation and Header Updates
+            if (target === 'login') {
+                formSwitcher.style.transform = 'translateX(0)';
+                formTitle.textContent = 'Login';
+                formSubtitle.textContent = 'Enter your credentials to access your account.';
+                bottomSwitchContainer.style.display = 'block'; // Show bottom link
+                bottomSwitchText.textContent = "Don't have an account?";
+                bottomSwitchLink.textContent = "Sign Up now";
+                currentForm = 'login';
+                setFormWrapperHeight(loginSection);
+                
+            } else if (target === 'register') {
+                formSwitcher.style.transform = `translateX(-${sectionWidth}px)`;
+                formTitle.textContent = 'Create Account';
+                formSubtitle.textContent = 'Join the portal by filling out the details below.';
+                bottomSwitchContainer.style.display = 'block'; // Show bottom link
+                bottomSwitchText.textContent = "Already have an account?";
+                bottomSwitchLink.textContent = "Login here";
+                currentForm = 'register';
+                setFormWrapperHeight(registerSection); 
+                
+            } else if (target === 'forgot-password') {
+                // Move to the third position (2 * sectionWidth)
+                formSwitcher.style.transform = `translateX(-${sectionWidth * 2}px)`;
+                formTitle.textContent = 'Reset Password';
+                formSubtitle.textContent = 'Enter your email to receive a reset link.';
+                bottomSwitchContainer.style.display = 'none'; // Hide the bottom link for dedicated form
+                currentForm = 'forgot-password';
+                setFormWrapperHeight(forgotPasswordSection);
+            }
+        }
+        
+        function toggleFormFromBottom(event) {
+            event.preventDefault(); 
+            if (currentForm === 'login') {
+                switchForm('register');
+            } else if (currentForm === 'register') {
+                switchForm('login');
+            }
+        }
+        
+        // --- Form Handlers ---
+        
+        function handleLogin() {
+            alert('Login attempted: Integration point.');
+        }
+
+        function handleRegister() {
+            const pass = document.getElementById('reg-password').value;
+            const confirmPass = document.getElementById('reg-confirm-password').value;
+            
+            if (pass !== confirmPass) {
+                alert('Error: Passwords do not match!');
+                return;
+            }
+            
+            alert('Registration Successful! Redirecting to Login.');
+            switchForm('login');
+        }
+        
+        function handleResetPassword() {
+            const email = document.getElementById('reset-email').value;
+            alert(`Password reset link sent to: ${email}. Please check your inbox.`);
+            // After successful alert, switch back to login
+            switchForm('login');
+        }
+
+
+        // --- Initialisation and Resize ---
+
+        function adjustFormPositionAndHeight() {
+            if (!loginSection || !registerSection || !forgotPasswordSection) return;
+            
+            const sectionWidth = loginSection.offsetWidth;
+            
+            if (currentForm === 'register') {
+                formSwitcher.style.transform = `translateX(-${sectionWidth}px)`;
+                setFormWrapperHeight(registerSection);
+            } else if (currentForm === 'forgot-password') {
+                formSwitcher.style.transform = `translateX(-${sectionWidth * 2}px)`;
+                setFormWrapperHeight(forgotPasswordSection);
+            }
+            else { // Default to login
+                formSwitcher.style.transform = 'translateX(0)';
+                setFormWrapperHeight(loginSection);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(adjustFormPositionAndHeight, 100); 
+        });
+        
+        window.addEventListener('resize', adjustFormPositionAndHeight);
+        
+    </script>
+</body>
+</html>

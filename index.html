@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bano Qabil Sahiwal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ---------------------------------- */
+        /* 1. Global / Variable Styles */
+        /* ---------------------------------- */
+        :root {
+            /* User-Defined Colors */
+            --color-primary-dark: rgb(1, 104, 50); /* Dark Green */
+            --color-primary-light: rgb(44, 142, 132); /* Teal */
+            --color-accent: #ffae00; /* Orange/Yellow */
+            --color-text-light: #ffffff;
+            --color-text-dark: #333333;
+            --color-section-bg: #f7f7f7;
+            --color-border: #e0e0e0;
+            
+            /* Gradient for Hero and Sections (Official Look) */
+            --gradient-main: linear-gradient(135deg, rgba(44, 142, 132, 1) 0%, rgba(1, 104, 50, 1) 100%);
+            --gradient-light: linear-gradient(90deg, #f0fdf9, #e0f6f3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { line-height: 1.6; background-color: var(--color-section-bg); }
+        a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+
+        /* Typography */
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .section-title-sub {
+            font-size: 0.9rem;
+            color: var(--color-primary-light);
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; position: relative; }
+        .grid-4-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .grid-3-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        /* ---------------------------------- */
+        /* 2. Top Bar & Navbar */
+        /* ---------------------------------- */
+        .top-bar {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            padding: 8px 0;
+
+
+
+
+
+            position: fixed;
+            width: 100%;
+            top: 0px; /* Below top-bar */
+            left: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        .top-bar-content {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            width: 100%;
+            background-color: white;
+            position: fixed;
+            color: black;
+            top: 30px; /* Below top-bar */
+            left: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        .header.scrolled {
+            top: -10px; /* Move to top on scroll */
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+        .header:not(.scrolled) .nav-item { color: var(--color-text-dark); }
+        .header.scrolled .nav-item { color: var(--color-text-dark); }
+        .header.scrolled .logo-area { color: var(--color-primary-dark); }
+        .header.scrolled .logo-area i { color: var(--color-primary-light); }
+        .nav-item:hover, .nav-item:focus-within { color: var(--color-accent) !important; }
+        
+        /* Navbar container and dropdowns styling (same as previous professional version) */
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 25px;
+          
+        }
+       .logo-area {
+    display: flex;
+    align-items: center;
+    /* Font styles removed/modified since it's an image now */
+    font-size: 1.4rem; /* Keep this if you want to use the logo-area size */
+    font-weight: 600;
+    color: var(--color-text-light);
+    transition: color 0.4s ease;
+}
+
+/* .logo-area i {
+    color: var(--color-primary-light);
+    margin-right: 10px;
+    transition: color 0.4s ease;
+} 
+*/
+/* NEW: Image specific styles */
+ .logo-image {
+    height: 65px; /* Adjust size as needed, e.g., 40px */
+    width: auto; /* Maintain aspect ratio */
+ 
+    object-fit: contain; /* Ensures the entire logo is visible */
+}
+        .logo-area i {
+            color: var(--color-primary-light);
+            margin-right: 10px;
+            transition: color 0.4s ease;
+        }
+        .nav-menu { list-style: none; display: flex; }
+        .nav-item { position: relative; padding: 10px 18px; font-weight: 600; cursor: pointer;
+             transition: color 0.3s ease; 
+            }
+        .dropdown-content {
+            display: none; position: absolute; top: 100%; left: 0; min-width: 200px;
+            background-color: var(--color-text-light); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border-top: 4px solid var(--color-primary-dark); padding: 8px 0; list-style: none; z-index: 99;
+            opacity: 0; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease;
+            border-radius: 0 0 5px 5px;
+        }
+        .nav-item:hover .dropdown-content, .nav-item:focus-within .dropdown-content {
+            display: block; opacity: 1; transform: translateY(0);
+        }
+        .dropdown-item a { display: block; padding: 12px 25px; color: var(--color-text-dark); font-weight: 400; transition: background-color 0.2s, padding-left 0.2s; }
+        .dropdown-item a:hover { background-color: #f5f5f5; color: var(--color-primary-dark); padding-left: 30px; }
+        .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var( --color-primary-dark); }
+        .header.scrolled .menu-toggle { color: var(--color-primary-dark); }
+
+
+        /* ---------------------------------- */
+        /* 3. Hero Section */
+        /* ---------------------------------- */
+        .hero-section {
+            padding-top: 100px; /* Space for fixed navbar */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+            color: var(--color-text-light);
+            position: relative;
+            background: var(--gradient-main);
+            overflow: hidden;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            /* Using the uploaded image for the graduate look */
+            background-image: url('n2.png'); 
+            background-size: cover;
+            background-position: center right;
+            opacity: 0.8;
+            z-index: 1;
+            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 550px;
+        }
+        .hero-content .main-heading { font-size: 3.8rem; font-weight: 800; line-height: 1.2; }
+        .hero-content .sub-heading { color: var(--color-accent); font-weight: 600; letter-spacing: 2px; }
+        .stay-update-btn {
+            background-color: var(--color-accent);
+            color: var(--color-text-dark);
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+         .stay-update-btn:hover{
+            background: transparent;
+           
+            border: 2px solid var(--color-accent);
+         }
+
+        /* ---------------------------------- */
+        /* 4. Advanced Section Styles (Cards, Achievements) */
+        /* ---------------------------------- */
+        
+        /* Achievements/Stats Section */
+        #achievements {
+            padding: 40px 0;
+            background: var(--gradient-light);
+            border-bottom: 2px solid var(--color-border);
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background: var(--color-text-light);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--color-primary-dark);
+            font-weight: 800;
+        }
+        .stat-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-dark);
+            margin-top: 5px;
+        }
+        
+        /* Course Card Styling */
+        .course-card {
+            background-color: var(--color-text-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .course-card-content {
+            padding: 20px;
+        }
+        .course-card-content h3 {
+            font-size: 1.2rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        /* Leadership/About Section */
+        #leadership {
+            background-color: white;
+        }
+        .leader-box {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+            border: 2px solid var(--color-primary-light);
+            border-radius: 10px;
+            margin-top: 40px;
+            background: #fcfcfc;
+        }
+        .leader-img {
+            min-width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--color-primary-light);
+        }
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .leader-text h3 {
+            text-align: left;
+            font-size: 1.8rem;
+            color: var(--color-primary-light);
+            margin-bottom: 5px;
+        }
+        .leader-text p {
+            color: var(--color-text-dark);
+        }
+
+        /* Gallery/Highlights */
+        #gallery {
+            background: var(--gradient-main);
+            color: var(--color-text-light);
+        }
+        #gallery h2 {
+            color: var(--color-text-light);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            height: 150px;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%);
+            transition: filter 0.5s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item:hover img {
+            filter: grayscale(0);
+        }
+        
+        /* News/Blog Cards */
+        .news-card {
+            background-color: var(--color-text-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .news-card-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        .news-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .news-card-content {
+            padding: 15px;
+        }
+        .news-card-content h4 {
+            font-size: 1.1rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 8px;
+        }
+        .news-card-content p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* ---------------------------------- */
+        /* 5. Footer */
+        /* ---------------------------------- */
+        footer {
+            background-color: var(--color-primary-dark);
+            color: #b0b0b0;
+            padding: 50px 0 20px 0;
+            font-size: 0.9rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 30px;
+            text-align: left;
+        }
+        .footer-col h4 {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .footer-col a {
+            display: block;
+            color: #b0b0b0;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+        .footer-col a:hover {
+            color: var(--color-text-light);
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            color: var(--color-text-light);
+            margin-bottom: 10px;
+        }
+        .social-links{
+            display: flex;
+        }
+        .social-links a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: white;
+        }
+        .social-links a:hover{
+            color: #c4f7dc;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        /* ---------------------------------- */
+        /* 6. Responsiveness */
+        /* ---------------------------------- */
+      @media (max-width: 992px) {
+    .hero-section { padding-top: 100px; padding-left: 20px; }
+    .hero-section::after { display: none; }
+    .main-heading { font-size: 2.2rem; }
+    .hero-content { text-align: center; }
+    
+    /* --- Fixed Mobile Navbar --- */
+    .header { 
+        position: fixed; 
+        top: 0; 
+        width: 100%; 
+        z-index: 2000; 
+        background: white; /* Header ka background color */
+    }
+
+    .nav-menu { 
+        display: none; /* Default mein chhupa rahega */
+        flex-direction: column; 
+        width: 100%; 
+        position: fixed; /* Poori screen cover karne ke liye */
+        top: 0px; 
+        left: 0; 
+        height: calc(100vh - 30px); /* Baki bachi hui screen */
+        background-color: #ffffff; /* Solid white background taake peeche ka text na dikhe */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+        z-index: 1500;
+        overflow-y: auto; /* Agar menu lamba ho to scroll ho sake */
+        padding: 20px 0;
+    }
+
+    .nav-menu.active { 
+        display: flex; /* Button click par show hoga */
+    }
+
+    .nav-item { 
+        width: 100%; 
+        border-bottom: 1px solid #eee; 
+    }
+
+    .nav-item a {
+        color: #333 !important; /* Mobile par dark text */
+        padding: 15px 25px;
+        display: block;
+        font-size: 1.1rem;
+    }
+
+    .dropdown-content { 
+        position: static; 
+        box-shadow: none; 
+        background-color: #fcfcfc; 
+        display: none; /* Dropdown ko shuru mein hide rakhein */
+    }
+
+    /* Dropdown dikhane ke liye (Optional: click par open) */
+    .nav-item:focus-within .dropdown-content {
+        display: block;
+    }
+
+   .menu-toggle { 
+        display: block !important; 
+        cursor: pointer;
+        font-size: 1.5rem;
+        color: var( --color-primary-dark); 
+        position: relative; /* Z-index tabhi kaam karega jab position ho */
+        z-index: 2500; /* Nav-menu (1500) se zyada rakhein */
+    }
+            .header:not(.scrolled) .menu-toggle { color: var(--color-text-light); }
+
+            .leader-box { flex-direction: column; text-align: center; }
+            .leader-img { margin-bottom: 20px; }
+            .leader-text h3 { text-align: center; }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-col:nth-child(4) {
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card { margin-bottom: 20px; }
+        }
+
+ 
+
+        /* Section Styling */
+.mission-slider-section {
+    background-color: #f8f9fa; /* Light gray background like the image */
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    /* overflow: hidden; ko yahan se hata kar wrapper par focus karein agar arrows bahar chahiye */
+overflow: hidden;}
+/* Wrapper Fix */
+.slider-wrapper-outer {
+    overflow: hidden; /* Ab sirf slides chhupengi, arrows nahi */
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Wrapper fix */
+.slider-wrapper {
+    display: flex; /* Sabhi slides ko ek line mein laane ke liye */
+    transition: transform 0.5s ease-in-out; /* Smooth sliding effect */
+    width: 100%;
+}
+
+/* Slide Card fix */
+.slide-card {
+    flex: 0 0 100%; /* Har slide poori width le */
+    box-sizing: border-box;
+}
+
+.card-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.card-role {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card-stars {
+    color: #ffc107; /* Gold color for stars */
+    margin-bottom: 20px;
+}
+
+.card-stars i {
+    margin: 0 2px;
+}
+
+.card-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Navigation Arrows */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    z-index: 10;
+    padding: 10px;
+    transition: color 0.3s;
+}
+
+.slider-arrow:hover {
+    color: #000;
+}
+
+.prev-btn {
+    left: -40px; /* Position outside the card */
+}
+
+.next-btn {
+    right: -40px; /* Position outside the card */
+}
+
+/* Pagination Dots */
+.slider-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #28a745; /* Green active dot */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    .slide-card {
+        padding: 30px;
+    }
+    .slider-arrow {
+        display: none; /* Hide arrows on mobile, rely on dots/swipe */
+    }
+}
+
+
+
+
+
+#achievements {
+    background-color: #e0f7fa; /* Light mint background */
+    padding: 50px 0;
+}
+
+.grid-4-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.stat-card h3 {
+    display: inline-block;
+    font-size: 2.5rem;
+    color: #00695c; /* Dark green */
+    margin-bottom: 10px;
+}
+
+.stat-card span {
+    font-size: 2.5rem;
+    color: #00695c;
+    font-weight: bold;
+}
+
+.stat-card p {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .grid-4-cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span><i class="fas fa-phone-alt"></i> +92 300 1234567</span>
+            <span><i class="fas fa-envelope"></i> info@banoqabilsahiwal.org</span>
+        </div>
+    </div>
+
+    <header class="header" id="main-header">
+     <div class="navbar-container">
+        <a href="#" class="logo-area">
+            <img src="l.jpg" alt="Bano Qabil Logo" class="logo-image">
+        </a>
+     
+
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav class="nav-menu " id="nav-menu">
+                <li class="nav-item" tabindex="0"><a href="#">Home <i class="fas fa-chevron-down"></i></a><ul class="dropdown-content"><li class="dropdown-item"><a href="#introduction">Introduction</a></li><li class="dropdown-item"><a href="#partner">Our Partner</a></li><li class="dropdown-item"><a href="#leadership">Leadership</a></li></ul></li>
+                <li class="nav-item" tabindex="0"><a href="#">Faculty <i class="fas fa-chevron-down"></i></a><ul class="dropdown-content"><li class="dropdown-item"><a href="#courses">Courses</a></li><li class="dropdown-item"><a href="#instructor">Instructor</a></li></ul></li>
+                <li class="nav-item" tabindex="0"><a href="#">Admission <i class="fas fa-chevron-down"></i></a><ul class="dropdown-content"><li class="dropdown-item"><a href="#procedure">Procedure</a></li><li class="dropdown-item"><a href="admission-form.html">Admission Form</a></li></ul></li>
+                <li class="nav-item" tabindex="0"><a href="#">Students <i class="fas fa-chevron-down"></i></a><ul class="dropdown-content"><li class="dropdown-item"><a href="time-table.html">Time Table</a></li><li class="dropdown-item"><a href="merit-list.html">Merit List</a></li><li class="dropdown-item"><a href="attendance.html">Attendance</a></li><li class="dropdown-item"><a href="internship-leads.html">Internship</a></li></ul></li>
+                <li class="nav-item" tabindex="0"><a href="#">News <i class="fas fa-chevron-down"></i></a><ul class="dropdown-content"><li class="dropdown-item"><a href="#news">Latest News</a></li><li class="dropdown-item"><a href="#location">Location</a></li><li class="dropdown-item"><a href="#regional-branches">Branches</a></li></ul></li>
+
+                <li class="nav-item"><a href="#contact">Contact</a></li>
+                <li class="nav-item login-link">
+                    <a href="login.html" style="color: var(--color-accent); font-weight: 700;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </li>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <p class="sub-heading">ALKHIDMAT</p>
+            <h1 class="main-heading">BANO QABIL PAKISTAN</h1>
+            <p style="animation-delay: 0.4s;">Discover skills that shape tomorrow. Dive into our most popular learning paths.</p>
+            <button class="stay-update-btn" style="animation-delay: 0.6s; margin-top: 20px;" >Stay Update</button>
+        </div>
+        <div class="hero-img">
+            <img src="" alt="">
+        </div>
+    </section>
+    
+ <section id="achievements">
+
+        <div class="container grid-4-cols">
+
+            <div class="stat-card">
+
+                <h3>1500+</h3>
+
+                <p>Successful Graduates</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>5+</h3>
+
+                <p>In-Demand Courses</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>90%</h3>
+
+                <p>Placement Rate</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3>10+</h3>
+
+                <p>Industry Partners</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+   <section id="introduction" class="mission-slider-section">
+    <div class="container">
+        <h2 class="section-title">Our Mission & Vision</h2>
+
+        <div class="slider-container">
+            <button class="slider-arrow prev-btn"><i class="fas fa-chevron-left"></i></button>
+            
+            <div class="slider-wrapper">
+                <div class="slide-card">
+                    <h3 class="card-name">Empowering Youth</h3>
+                    <p class="card-role">Primary Goal</p>
+                    <div class="card-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">
+                        Bano Qabil Sahiwal is dedicated to providing high-quality, practical tech education, aiming to make every student financially independent and capable of contributing to the national and global digital economy. We believe in skills over degrees.
+                    </p>
+                </div>
+
+                <div class="slide-card">
+                    <h3 class="card-name">Industry-Relevant Skills</h3>
+                    <p class="card-role">Curriculum Focus</p>
+                    <div class="card-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">
+                        Our curriculum is continuously updated in collaboration with industry experts to ensure relevance. We focus on in-demand technologies like Web Development, Digital Marketing, and Data Sciences to keep our students ahead.
+                    </p>
+                </div>
+                
+                <div class="slide-card">
+                    <h3 class="card-name">Future Ready</h3>
+                    <p class="card-role">Our Promise</p>
+                    <div class="card-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="card-text">
+                        We are committed to creating a future where every individual has the opportunity to thrive in the digital world, armed with the right knowledge and practical experience to succeed in their chosen careers.
+                    </p>
+                </div>
+            </div>
+
+            <button class="slider-arrow next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="slider-pagination">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </div>
+</section>
+
+    <section id="partner">
+        <div class="container">
+            <p class="section-title-sub">Strength in Collaboration</p>
+            <h2>Our Valued Partners</h2>
+            <div class="grid-4-cols" style="margin-top: 30px;">
+                <div class="stat-card"><i class="fas fa-hands-helping fa-3x" style="color: var(--color-primary-light);"></i><h4 style="margin-top: 10px;">Alkhidmat Foundation</h4></div>
+                <div class="stat-card"><i class="fas fa-globe fa-3x" style="color: var(--color-primary-light);"></i><h4 style="margin-top: 10px;">Local Industry</h4></div>
+                <div class="stat-card"><i class="fas fa-university fa-3x" style="color: var(--color-primary-light);"></i><h4 style="margin-top: 10px;">Academic Bodies</h4></div>
+                <div class="stat-card"><i class="fas fa-users-cog fa-3x" style="color: var(--color-primary-light);"></i><h4 style="margin-top: 10px;">Tech Incubators</h4></div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="leadership" style="background-color: white;">
+        <div class="container">
+            <p class="section-title-sub">Guiding Our Vision</p>
+            <h2>Message from the Director</h2>
+            <div class="leader-box">
+                <div class="leader-img">
+                    <img src="hafiz.jpg" alt="Director's Photo">
+                </div>
+                <div class="leader-text">
+                    <h3>Hafiz Naeem ur Rehman
+</h3>
+                    <p style="font-style: italic; color: var(--color-primary-dark);">Director, Bano Qabil Sahiwal Chapter</p>
+                    <p style="margin-top: 15px;">"As we enter a transformative era, the "Bano Qabil" initiative stands as a vital catalyst for progress, offering a pathway to success for Pakistan's ambitious youth. Established by the Alkhidmat Foundation Pakistan, this visionary program dismantles financial barriers by providing free access to cutting-edge IT certifications, entrepreneurial mentorship, and essential vocational training. Far more than a standard educational curriculum, Bano Qabil represents one of the nation's most extensive scholarship efforts, prioritizing high-growth sectors such as cybersecurity, web architecture, and digital commerce. By championing inclusivity—specifically for women and students from marginalized communities—the movement fosters a diverse and resilient workforce. Ultimately, Bano Qabil is a social mission dedicated to cultivating a self-sufficient generation, ensuring that every young Pakistani is equipped with the technical mastery and confidence required to excel in a globalized, tech-centric economy."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses">
+        <div class="container">
+            <p class="section-title-sub">Learn In-Demand Skills</p>
+            <h2 >Our Comprehensive Course Offerings</h2>
+            <div class="grid-3-cols " style="margin-top: 40px;">
+                <div class="course-card">
+                    <div class="course-card-img"><img src="web.webp" alt="Web Development"></div>
+                    <div class="course-card-content"><h3>Web Development (MERN)</h3><p>Build dynamic, full-stack applications with modern frameworks.</p></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-card-img"><img src="digital.jpg" alt="Digital Marketing"></div>
+                    <div class="course-card-content"><h3>Digital Marketing & SEO</h3><p>Master online presence, social media, and search engine optimization.</p></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-card-img"><img src="graphic.jpg" alt="Graphic Design"></div>
+                    <div class="course-card-content"><h3>Graphics & UI/UX Design</h3><p>Create stunning visuals and user-friendly interfaces for digital products.</p></div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px;"><a href="#" class="stay-update-btn">View All Courses</a></p>
+        </div>
+    </section>
+
+    <section id="instructor" style="background-color: var(--color-section-bg);">
+        <div class="container">
+            <p class="section-title-sub">The Best Mentors</p>
+            <h2>Meet Our Certified Instructors</h2>
+            <div class="grid-3-cols" style="margin-top: 30px;">
+                <div class="stat-card" style="padding: 30px;">
+                    <i class="fas fa-chalkboard-teacher fa-3x" style="color: var(--color-primary-dark);"></i>
+                    <h4 style="margin-top: 15px;">Industry Experts</h4>
+                    <p>Learn directly from professionals with real-world experience.</p>
+                </div>
+                <div class="stat-card" style="padding: 30px;">
+                    <i class="fas fa-handshake fa-3x" style="color: var(--color-primary-dark);"></i>
+                    <h4 style="margin-top: 15px;">Personalized Mentorship</h4>
+                    <p>Small class sizes ensuring one-on-one attention for every student.</p>
+                </div>
+                <div class="stat-card" style="padding: 30px;">
+                    <i class="fas fa-award fa-3x" style="color: var(--color-primary-dark);"></i>
+                    <h4 style="margin-top: 15px;">Certified Trainers</h4>
+                    <p>All faculty members are certified in their respective technology stacks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="procedure" style="background-color: white;">
+        <div class="container">
+            <p class="section-title-sub">Start Your Journey</p>
+            <h2>Admission Process Simplified</h2>
+            <div class="grid-4-cols" style="margin-top: 40px;">
+                <div class="stat-card"><h3>1.</h3><p>Online Registration</p></div>
+                <div class="stat-card"><h3>2.</h3><p>Aptitude Test & Interview</p></div>
+                <div class="stat-card"><h3>3.</h3><p>Merit List Announcement</p></div>
+                <div class="stat-card"><h3>4.</h3><p>Orientation & Classes Begin</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admission-form">
+        <div class="container">
+            <h2>Apply Now!</h2>
+            <div style="background-color: white; padding: 40px; text-align: center; border-radius: 8px;">
+              
+                <a href="admission-form.html" class="stay-update-btn" style="margin-top: 20px;">Open Admission Form</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timetable" style="background-color: white;">
+        <div class="container">
+            <h2>Student Resources</h2>
+            <div class="grid-4-cols">
+                <a href="time-table.html"><div class="stat-card"><i class="fas fa-calendar-alt fa-2x" style="color: var(--color-accent);"></i><h4 style="margin-top: 10px;">Time Table</h4><p>Weekly schedule updates.</p></div></a>
+               <a href="merit-list.html"> <div class="stat-card"><i class="fas fa-list-ol fa-2x" style="color: var(--color-accent);"></i><h4 style="margin-top: 10px;">Merit List</h4><p>Latest selection results.</p></div></a>
+                <a href="attendance.html"><div class="stat-card"><i class="fas fa-user-check fa-2x" style="color: var(--color-accent);"></i><h4 style="margin-top: 10px;">Attendance Portal</h4><p>Track your class attendance.</p></div></a>
+                <a href="internship-leads.html"><div class="stat-card"><i class="fas fa-briefcase fa-2x" style="color: var(--color-accent);"></i><h4 style="margin-top: 10px;">Internship Leads</h4><p>Opportunities for top students.</p></div></a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="news">
+        <div class="container">
+            <p class="section-title-sub">What's Happening</p>
+            <h2>Latest Campus News & Updates</h2>
+            <div class="grid-3-cols " style="margin-top: 40px;">
+                <div class="news-card">
+                    <div class="news-card-img"><img src="ceremony.jpg" alt="News Image"></div>
+                    <div class="news-card-content"><h4>Grand Graduation Ceremony 2024</h4><p>The annual ceremony celebrated over 500 successful graduates last week.</p></div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-img"><img src="about_1_2.jpg" alt="News Image"></div>
+                    <div class="news-card-content"><h4>Tech Hackathon Winners Announced</h4><p>Our Web Dev team secured the first position in the national tech challenge.</p></div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-img"><img src="tech.jpg" alt="News Image"></div>
+                    <div class="news-card-content"><h4>New Data Science Course Launch</h4><p>Enrollment open for the new specialized Data Science and AI course.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" style="background-color: white;">
+        <div class="container">
+            <p class="section-title-sub">Find Us</p>
+            <h2>Sahiwal Campus Location</h2>
+            <div style="height: 350px; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; margin-top: 20px;">
+                <div style="height: 100%; width: 100%; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3431.400623616283!2d73.10522529678953!3d30.67900229999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1c18b486015cd55%3A0x267a3d9f176cca4!2sBano%20Qabil%20Sahiwal!5e0!3m2!1sen!2s!4v1767033001341!5m2!1sen!2s" width="1200" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="regional-branches">
+        <div class="container">
+            <p class="section-title-sub" >Expanding Network</p>
+            <h2 >Our Regional Branches</h2>
+            <p style="text-align: center; color: var(--color-text-light); margin-top: 20px;">Bano Qabil network is growing rapidly across Pakistan!</p>
+            <div class="grid-3-cols" style="margin-top: 30px;">
+                <div class="stat-card"><h4>Lahore</h4><p>Main Hub</p></div>
+                <div class="stat-card"><h4>Faisalabad</h4><p>Industrial Region</p></div>
+                <div class="stat-card"><h4>Multan</h4><p>Southern Punjab</p></div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" style="background-color: white;">
+        <div class="container">
+            <p class="section-title-sub">Get In Touch</p>
+            <h2>Contact Us</h2>
+            <div style="display: flex; gap: 40px; margin-top: 40px;">
+                <div style="flex: 1; padding: 20px; background-color: var(--color-primary-dark); color: var(--color-text-light); border-radius: 8px;">
+                    <h4 style="color: var(--color-accent); margin-bottom: 20px;">Sahiwal Office</h4>
+                    <p style="margin-bottom: 10px;"><i class="fas fa-phone-alt"></i> Phone: +92 300 1234567</p>
+                    <p style="margin-bottom: 10px;"><i class="fas fa-envelope"></i> Email: info@banoqabilsahiwal.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Address: GT Road, Sahiwal.</p>
+                </div>
+                <form style="flex: 2;">
+                    <input type="text" placeholder="Your Name" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+                    <input type="email" placeholder="Your Email" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;">
+                    <textarea placeholder="Your Message" rows="5" required style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <button type="submit" class="stay-update-btn" style="background-color: var(--color-primary-light); color: var(--color-text-light);">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fas fa-graduation-cap"></i> Bano Qabil Sahiwal</div>
+                <p>Empowering the youth with digital skills for a brighter, self-reliant future. A project by Alkhidmat Foundation.</p>
+                <div class="social-links" style="margin-top: 15px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#courses">Courses</a>
+                <a href="#procedure">Admissions</a>
+                <a href="#news">News & Events</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Student Portal</h4>
+                <a href="time-table.html">Time Table</a>
+                <a href="merit-list.html">Merit List</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="login.html">Login</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Sahiwal Campus, GT Road.</p>
+                <p style="margin-top: 10px;"><i class="fas fa-phone-alt"></i> +92 300 1234567</p>
+                <p style="margin-top: 10px;"><i class="fas fa-envelope"></i> info@banoqabilsahiwal.org</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Bano Qabil Sahiwal. All rights reserved. | Developed by Amna Aziz</p>
+        </div>
+    </footer>
+
+    <script>
+        
+        const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+const toggleIcon = menuToggle.querySelector('i');
+
+// 1. Mobile Menu Toggle
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    
+    // Icon change: Bars to X
+    if (navMenu.classList.contains('active')) {
+        toggleIcon.classList.remove('fa-bars');
+        toggleIcon.classList.add('fa-times');
+        document.body.style.overflow = 'hidden'; // Scroll band
+    } else {
+        toggleIcon.classList.remove('fa-times');
+        toggleIcon.classList.add('fa-bars');
+        document.body.style.overflow = 'auto'; // Scroll shuru
+    }
+});
+
+// Close menu on link click
+document.querySelectorAll('.nav-menu a').forEach(item => {
+    item.addEventListener('click', () => {
+        if (window.innerWidth <= 992) {
+            navMenu.classList.remove('active');
+            toggleIcon.classList.replace('fa-times', 'fa-bars');
+            document.body.style.overflow = 'auto';
+        }
+    });
+});
+const header = document.querySelector("header"); // Ya jo bhi aapke header ki class/id hai
+
+
+        // 2. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) { 
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+
+        
+        // Close Modal
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Tab Switching Logic
+        tabBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active classes
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(p => p.classList.remove('active'));
+
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                // Show corresponding pane
+                const tab = this.getAttribute('data-tab');
+                document.getElementById(tab + '-pane').classList.add('active');
+            });
+        });
+
+        // Switch to login from sign up link
+        switchToLoginLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.tab-btn[data-tab="login"]').click();
+            });
+        });
+
+
+     
+document.addEventListener('DOMContentLoaded', function() {
+    const wrapper = document.querySelector('.slider-wrapper');
+    const slides = document.querySelectorAll('.slide-card');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    
+    let index = 0;
+
+    function updateSlider() {
+        // Slide ko move karne ka logic
+        wrapper.style.transform = `translateX(-${index * 100}%)`;
+        
+        // Dots ko update karna
+        dots.forEach(dot => dot.classList.remove('active'));
+        if(dots[index]) dots[index].classList.add('active');
+    }
+
+    // Next Button
+    if(nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            index = (index + 1) % slides.length;
+            updateSlider();
+        });
+    }
+
+    // Prev Button
+    if(prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            index = (index - 1 + slides.length) % slides.length;
+            updateSlider();
+        });
+    }
+
+    // Dots par click karne se slide change ho
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            index = i;
+            updateSlider();
+        });
+    });
+
+    // Auto Slide (Har 5 second baad)
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        updateSlider();
+    }, 5000);
+});
+        
+
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll('.counter');
+    
+    // Check karein ke JS chal rahi hai ya nahi
+    console.log("Counter Script Loaded! Found counters:", counters.length);
+
+    const runCounter = (el) => {
+        const target = parseInt(el.getAttribute('data-target'));
+        const duration = 2000; // 2 seconds mein counting khatam hogi
+        const stepTime = Math.abs(Math.floor(duration / target));
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += Math.ceil(target / 100); // Har step mein kitna barhe
+            if (current >= target) {
+                el.innerText = target;
+                clearInterval(timer);
+            } else {
+                el.innerText = current;
+            }
+        }, 30);
+    };
+
+    // Intersection Observer: Jab section screen par aaye tabhi animation chale
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                console.log("Section visible, starting counter...");
+                runCounter(entry.target);
+                observer.unobserve(entry.target); // Sirf ek baar chalane ke liye
+            }
+        });
+    }, { threshold: 0.6 }); // Jab 60% section dikhe tab shuru ho
+
+    counters.forEach(counter => observer.observe(counter));
+});
+        
+    </script>
+</body>
+</html>
